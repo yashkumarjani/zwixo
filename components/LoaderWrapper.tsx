@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import Loader from "./Loader";
 
 export default function LoaderWrapper({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isPrivateRoute = pathname?.startsWith("/private") ?? false;
   const [isLoaderVisible, setIsLoaderVisible] = useState(true);
 
   const handleLoaderComplete = () => {
@@ -14,6 +17,10 @@ export default function LoaderWrapper({ children }: { children: React.ReactNode 
       window.dispatchEvent(new Event("zwixo_loader_completed"));
     }
   };
+
+  if (isPrivateRoute) {
+    return <>{children}</>;
+  }
 
   return (
     <>

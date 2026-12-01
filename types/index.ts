@@ -70,3 +70,34 @@ export interface ErrorBoundaryProps {
 export interface ErrorBoundaryState {
   hasError: boolean;
 }
+
+export type MembershipType = "founding-circle" | "forever-club";
+
+export type ForeverTier = "silver" | "gold" | "obsidian";
+
+export interface MemberRecord {
+  id: string;
+  firstName: string;
+  lastName: string;
+  dob: string;
+  location: string;
+  whatsapp: string;
+  membershipType: MembershipType;
+  foreverTier?: ForeverTier;
+  joinedAt: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MemberFormInput {
+  firstName: string;
+  lastName: string;
+  dob: string;
+  location: string;
+  whatsapp: string;
+  membershipType: MembershipType;
+  foreverTier?: ForeverTier;
+  joinedAt: string;
+  notes?: string;
+}
