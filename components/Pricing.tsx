@@ -2,9 +2,11 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { Sparkles, Clock, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { Sparkles, Clock, ShieldCheck, ArrowRight } from "lucide-react";
 import PricingCard from "./PricingCard";
 import { PRICING_GROUPS, BUSINESS_MARKETING_NOTE } from "../lib/constants";
+import { SERVICE_ROUTE_MAP } from "../lib/seo";
 
 export default function Pricing() {
   const [activeGroup, setActiveGroup] = useState<string>("forever-club");
@@ -71,9 +73,9 @@ export default function Pricing() {
   return (
     <section 
       id="pricing" 
-      className="pt-24 pb-20 bg-white dark:bg-ink relative overflow-hidden transition-colors duration-300"
+      className="pt-24 pb-20 bg-white dark:bg-ink relative overflow-hidden scroll-mt-24 transition-colors duration-300"
     >
-      <div className="responsive-container max-w-5xl mx-auto px-6 relative z-10">
+      <div className="responsive-container max-w-6xl mx-auto px-6 relative z-10">
         
         {/* Redesigned 2026 Section Heading Pattern */}
         <div className="text-center mb-16">
@@ -155,7 +157,7 @@ export default function Pricing() {
           </div>
 
           {/* Desktop tabs select (hidden on mobile) */}
-          <div className="hidden sm:inline-flex items-center p-1 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/50 dark:border-neutral-800 rounded-full max-w-full overflow-x-auto scrollbar-none">
+          <div className="hidden sm:inline-flex items-center p-1 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/50 dark:border-neutral-800 rounded-full max-w-full overflow-x-auto no-scrollbar">
             {PRICING_GROUPS.map((group) => {
               const isActive = group.id === activeGroup;
               return (
@@ -193,7 +195,7 @@ export default function Pricing() {
         <div 
           ref={pricingContainerRef}
           onScroll={handleScroll}
-          className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-5 scrollbar-none pb-4 md:pb-0 px-6 -mx-6 md:px-0 md:mx-0 items-stretch"
+          className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 lg:gap-5 no-scrollbar pb-4 md:pb-0 px-6 -mx-6 md:px-0 md:mx-0 items-stretch"
         >
           {activePricing.tiers.map((tier, idx) => (
             <PricingCard
@@ -238,7 +240,7 @@ export default function Pricing() {
         {activeGroup === "forever-club" && (
           <div className="mt-8 p-4 sm:p-5 rounded-[24px] border border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10 backdrop-blur-sm flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3 text-center sm:text-left">
-              <div className="w-10 h-10 rounded-2xl bg-[#F5A623] text-white flex items-center justify-center font-black text-lg shadow-sm shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#F5A623] text-ink flex items-center justify-center font-black text-lg shadow-sm shrink-0">
                 ₹
               </div>
               <div>
@@ -330,6 +332,76 @@ export default function Pricing() {
               }`}
             />
           ))}
+        </div>
+
+        {/* All Services At-a-Glance Comparison Table (Always visible HTML for users, Google & AI crawlers) */}
+        <div className="mt-14 rounded-[28px] border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/50 dark:bg-[#121215]/60 p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5A623] block mb-1">
+                Complete Price Guide (INR)
+              </span>
+              <h3 className="text-lg sm:text-xl font-black text-ink dark:text-white leading-tight">
+                Compare All ZWIXO Services at a Glance
+              </h3>
+            </div>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              All packages are 100% WhatsApp-first with transparent INR pricing.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[620px]">
+              <thead>
+                <tr className="border-b border-neutral-200/80 dark:border-neutral-800 text-[11px] uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                  <th className="py-3 pr-4 font-bold">Service</th>
+                  <th className="py-3 pr-4 font-bold">Packages &amp; Pricing</th>
+                  <th className="py-3 pr-4 font-bold">Bonus / Delivery</th>
+                  <th className="py-3 text-right font-bold">Details</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-200/60 dark:divide-neutral-800/70">
+                {PRICING_GROUPS.map((group) => {
+                  const range = group.tiers.map((t) => `${t.name}: ${t.price}`).join(" · ");
+                  const deliveryNote =
+                    group.id === "business-marketing"
+                      ? "1–3 Free AI Videos · 24h Delivery (soft-copy only)"
+                      : group.id === "photo-restoration"
+                      ? "Free AI Memory Video · 24–48h Delivery"
+                      : group.id === "forever-club"
+                      ? "5–25 poster credits · 5%–15% Studio OFF"
+                      : group.id === "wedding-posters"
+                      ? "Daily WhatsApp HD PNG · 1 Free Revision"
+                      : "Print-ready HD files · 24–48h Delivery";
+                  return (
+                    <tr key={group.id} className="hover:bg-white/70 dark:hover:bg-neutral-900/40 transition-colors">
+                      <td className="py-3.5 pr-4 font-bold text-ink dark:text-white whitespace-nowrap">
+                        <span className="mr-1.5" aria-hidden="true">{group.emoji}</span>
+                        {group.label}
+                      </td>
+                      <td className="py-3.5 pr-4 text-neutral-600 dark:text-neutral-300">
+                        {range}
+                      </td>
+                      <td className="py-3.5 pr-4 text-neutral-500 dark:text-neutral-400">
+                        {deliveryNote}
+                      </td>
+                      <td className="py-3.5 text-right whitespace-nowrap">
+                        <Link
+                          href={SERVICE_ROUTE_MAP[group.id] || "/#pricing"}
+                          className="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-[#F5A623] hover:underline"
+                        >
+                          View <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-[11px] text-neutral-500 dark:text-neutral-400">
+            Gujarat market rate for 8 business marketing posters per month is ₹1,200 to ₹18,000/month (AI video extra), while ZWIXO starts at ~₹104/poster with Free AI Videos. {BUSINESS_MARKETING_NOTE}
+          </p>
         </div>
 
       </div>

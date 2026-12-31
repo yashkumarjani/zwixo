@@ -2,10 +2,12 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { m, useReducedMotion } from "framer-motion";
 import { Sparkles, Heart, Baby, ShoppingBag, ArrowUpRight } from "lucide-react";
 import { useScrollTo } from "../hooks/useScrollTo";
 import { SERVICES } from "../lib/constants";
+import { SERVICE_ROUTE_MAP } from "../lib/seo";
 
 export default function Services() {
   const shouldReduceMotion = useReducedMotion();
@@ -31,7 +33,7 @@ export default function Services() {
   return (
     <section 
       id="services" 
-      className="pt-24 pb-20 bg-white dark:bg-ink select-none relative overflow-hidden transition-colors duration-300"
+      className="pt-24 pb-20 bg-white dark:bg-ink select-none relative overflow-hidden scroll-mt-24 transition-colors duration-300"
     >
       {/* Background Ambient Glows */}
       <div className="absolute top-1/4 -left-20 w-96 h-96 bg-[#F5A623]/10 rounded-full blur-3xl pointer-events-none" />
@@ -59,7 +61,7 @@ export default function Services() {
               key={service.id}
               whileHover={shouldReduceMotion ? undefined : { y: -4 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="flex flex-col justify-between p-7 sm:p-9 rounded-[32px] border border-neutral-200/80 dark:border-neutral-850 bg-neutral-50/60 dark:bg-[#121215]/80 relative overflow-hidden group shadow-lg transition-all duration-300 hover:border-[#F5A623]/40 hover:shadow-xl"
+              className="flex flex-col justify-between p-7 sm:p-9 rounded-[32px] border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/60 dark:bg-[#121215]/80 relative overflow-hidden group shadow-lg transition-all duration-300 hover:border-[#F5A623]/40 hover:shadow-xl"
             >
               {/* Subtle Ambient Hover Glow */}
               <div className="absolute -top-16 -right-16 w-40 h-40 bg-[#F5A623]/15 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -87,24 +89,33 @@ export default function Services() {
               </div>
 
               {/* Bottom Action Row */}
-              <div className="pt-4 border-t border-neutral-200/60 dark:border-neutral-800/80 flex items-center justify-between gap-4">
-                <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 truncate">
+              <div className="pt-4 border-t border-neutral-200/60 dark:border-neutral-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                   {service.benefit}
                 </span>
 
-                <div className="flex items-center gap-3 shrink-0">
-                  <button
-                    onClick={() => handlePricingClick(service.id)}
-                    className="text-xs font-bold text-neutral-400 hover:text-[#F5A623] dark:text-neutral-500 dark:hover:text-[#F5A623] transition-colors cursor-pointer"
-                  >
-                    Pricing
-                  </button>
+                <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 shrink-0">
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href={SERVICE_ROUTE_MAP[service.id] || "/#pricing"}
+                      className="inline-flex items-center min-h-[36px] py-1.5 text-xs font-bold text-neutral-600 hover:text-amber-700 dark:text-neutral-300 dark:hover:text-[#F5A623] transition-colors"
+                    >
+                      Details
+                    </Link>
+
+                    <button
+                      onClick={() => handlePricingClick(service.id)}
+                      className="inline-flex items-center min-h-[36px] py-1.5 text-xs font-bold text-neutral-500 hover:text-amber-700 dark:text-neutral-400 dark:hover:text-[#F5A623] transition-colors cursor-pointer"
+                    >
+                      Pricing
+                    </button>
+                  </div>
 
                   <a
                     href={`https://wa.me/918320870517?text=${encodeURIComponent(service.waText)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold bg-[#F5A623] text-ink px-3.5 py-1.5 rounded-full hover:bg-amber-400 transition-all duration-200 cursor-pointer shadow-sm group-hover:scale-105"
+                    className="inline-flex items-center gap-1 min-h-[36px] text-xs font-bold bg-[#F5A623] text-ink px-4 py-2 rounded-full hover:bg-amber-400 transition-all duration-200 cursor-pointer shadow-sm group-hover:scale-105"
                   >
                     {service.ctaLabel ?? "Order"} <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </a>

@@ -13,29 +13,29 @@ export const BUSINESS_MARKETING_NOTE =
 export const SHOWCASE_ITEMS: ShowcaseExample[] = [
   {
     title: "Restored photos",
-    beforeImg: "/images/beforeRestore.PNG",
-    afterImg: "/images/afterRestore.PNG",
+    beforeImg: "/images/beforeRestore.webp",
+    afterImg: "/images/afterRestore.webp",
     beforeLabel: "Original",
     afterLabel: "Restored"
   },
   {
     title: "Celebration posters",
-    beforeImg: "/images/beforeWedding.JPG",
-    afterImg: "/images/afterWedding.PNG",
+    beforeImg: "/images/beforeWedding.webp",
+    afterImg: "/images/afterWedding.webp",
     beforeLabel: "Raw Photo",
     afterLabel: "Arch Poster"
   },
   {
     title: "Milestone cards",
-    beforeImg: "/images/beforeBaby.JPG",
-    afterImg: "/images/afterBaby.PNG",
+    beforeImg: "/images/beforeBaby.webp",
+    afterImg: "/images/afterBaby.webp",
     beforeLabel: "Raw Photo",
     afterLabel: "Milestone"
   },
   {
     title: "Business Marketing",
-    beforeImg: "/images/beforeProductV5.jpg",
-    afterImg: "/images/afterProductV5.jpg",
+    beforeImg: "/images/beforeProductV5.webp",
+    afterImg: "/images/afterProductV5.webp",
     beforeLabel: "Raw Phone Photo",
     afterLabel: "Brand Poster"
   }
@@ -317,6 +317,34 @@ export const TESTIMONIALS: Testimonial[] = [
     author: "Siddharth S.",
     location: "Bangalore",
   },
+];
+
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FAQItem[] = [
+  {
+    question: "How do I send my details for Photo Restoration or Business Marketing?",
+    answer: "Simply click any WhatsApp button on our website! Attach your raw photo — or share your business info and logo for a custom brand theme — directly in the WhatsApp chat. No complex sign-up or app downloads required — Gautami will respond within minutes."
+  },
+  {
+    question: "Will my personal family photos and business designs stay private?",
+    answer: "100% Confidential & Secure. Your personal family photographs, baby pictures, and business branding assets are strictly private. We never publish or feature customer photos without your explicit written consent."
+  },
+  {
+    question: "Are the AI Videos really 100% FREE?",
+    answer: "Yes! Every Photo Restoration order includes a 100% FREE AI Animated Memory Video bonus gift. Similarly, Business Marketing packages include Free AI Videos: 1 Free AI Video with 3 Months Package, 2 Free AI Videos with 6 Months Package, and 3 Free AI Videos with 12 Months Package."
+  },
+  {
+    question: "What file format will I receive? Are print or editable master files included?",
+    answer: "Business Marketing is a 100% digital soft-copy service — you receive ready-to-post digital soft-copy files in 4:5 and 9:16 formats for WhatsApp and Instagram, plus MP4 AI Videos delivered directly over WhatsApp. Print, flex banners, and editable master/source files are NOT included. (Other services like Photo Restoration continue to be delivered in high-resolution digital formats.)"
+  },
+  {
+    question: "What if I need modifications or changes after delivery?",
+    answer: "Every design package includes 1 FREE revision! If you need any tweaks to color correction, detail restoration, or poster text, Gautami will refine it for you within 4-6 hours."
+  }
 ];
 
 export interface ServicesData {

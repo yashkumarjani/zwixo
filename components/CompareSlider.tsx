@@ -128,7 +128,7 @@ export default function CompareSlider({ beforeImg, afterImg, beforeLabel, afterL
   return (
     <div
       ref={containerRef}
-      className="relative aspect-[9/16] w-full rounded-[32px] overflow-hidden border border-neutral-200/80 dark:border-neutral-850 shadow-xl cursor-ew-resize touch-none select-none bg-neutral-950"
+      className="relative aspect-[9/16] w-full rounded-[32px] overflow-hidden border border-neutral-200/80 dark:border-neutral-800 shadow-xl cursor-ew-resize touch-none select-none bg-neutral-950"
       onMouseDown={(e) => {
         e.preventDefault();
         onDragStart(e.clientX, e.clientY);
@@ -146,10 +146,10 @@ export default function CompareSlider({ beforeImg, afterImg, beforeLabel, afterL
           alt={`${title || "Showcase example"} - After ZWIXO`}
           fill
           loading="lazy"
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes="(max-width: 767px) 80vw, (max-width: 1023px) 45vw, 25vw"
           className="object-cover select-none pointer-events-none"
         />
-        <div className="absolute bottom-5 right-5 px-3 py-1 rounded-full bg-[#F5A623] text-white text-xs font-black uppercase tracking-wider select-none shadow-sm">
+        <div className="absolute bottom-5 right-5 px-3 py-1 rounded-full bg-[#F5A623] text-ink text-xs font-black uppercase tracking-wider select-none shadow-sm">
           {afterLabel}
         </div>
       </div>
@@ -167,7 +167,7 @@ export default function CompareSlider({ beforeImg, afterImg, beforeLabel, afterL
           alt={`${title || "Showcase example"} - Before ZWIXO`}
           fill
           loading="lazy"
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes="(max-width: 767px) 80vw, (max-width: 1023px) 45vw, 25vw"
           className="object-cover select-none pointer-events-none"
         />
         <div className="absolute bottom-5 left-5 px-3 py-1 rounded-full bg-neutral-900/80 text-white text-xs font-black uppercase tracking-wider select-none shadow-sm">

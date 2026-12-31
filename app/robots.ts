@@ -1,14 +1,30 @@
+// FILE: app/robots.ts
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "../lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://zwixo-memory-studio.netlify.app";
-
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/private/", "/api/"],
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/private/", "/api/"],
+      },
+      {
+        userAgent: [
+          "Bingbot",
+          "Applebot-Extended",
+          "OAI-SearchBot",
+          "GPTBot",
+          "Google-Extended",
+          "PerplexityBot",
+          "ClaudeBot",
+        ],
+        allow: "/",
+        disallow: ["/private/", "/api/"],
+      },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

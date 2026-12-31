@@ -53,7 +53,7 @@ export default function MobileStickyCTA() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Order on WhatsApp"
-        className="w-full max-w-sm pointer-events-auto h-12 flex items-center justify-center gap-2.5 px-6 rounded-full bg-[#F5A623] text-white font-semibold text-xs border border-white/25 focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 shadow-lg"
+        className="w-full max-w-sm pointer-events-auto h-12 flex items-center justify-center gap-2.5 px-6 rounded-full bg-[#F5A623] text-ink font-bold text-xs border border-black/10 focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 shadow-lg"
       >
         <MessageSquare className="w-4 h-4 fill-current shrink-0" />
         <span>{ctaText}</span>

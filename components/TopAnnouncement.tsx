@@ -33,7 +33,7 @@ export default function TopAnnouncement() {
           href={`https://wa.me/918320870517?text=${encodeURIComponent("Hi ZWIXO, I want to claim the FREE AI Video Reel offer.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 sm:gap-1 font-extrabold text-[#F5A623] hover:text-amber-300 transition-colors cursor-pointer shrink-0 ml-1 text-[11px] sm:text-xs underline decoration-[#F5A623]/40"
+          className="inline-flex items-center gap-0.5 sm:gap-1 font-extrabold text-[#F5A623] hover:text-amber-300 transition-colors cursor-pointer shrink-0 ml-1 py-1 px-1 text-[11px] sm:text-xs underline decoration-[#F5A623]/40"
         >
           <span>Claim</span> <ArrowRight className="w-3 h-3 stroke-[3]" />
         </a>
@@ -42,7 +42,7 @@ export default function TopAnnouncement() {
       {/* Dismiss Button */}
       <button
         onClick={() => setIsVisible(false)}
-        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 hover:bg-white/10 rounded-full transition-colors cursor-pointer text-neutral-400 hover:text-white shrink-0 focus:outline-none"
+        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded-full transition-colors cursor-pointer text-neutral-400 hover:text-white shrink-0 focus:outline-none"
         aria-label="Close announcement bar"
       >
         <X className="w-3.5 h-3.5 stroke-[2.5]" />

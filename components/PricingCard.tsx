@@ -52,7 +52,7 @@ export default function PricingCard({ tier, activePricingLabel, priceUnit, isSel
   return (
     <div
       onClick={onSelect}
-      className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[32px] border transition-all duration-300 snap-center shrink-0 w-[82vw] xs:w-[76vw] md:w-auto cursor-pointer ${getCardStyle()}`}
+      className={`relative flex flex-col justify-between p-6 md:p-5 lg:p-7 rounded-[32px] border transition-all duration-300 snap-center shrink-0 w-[84vw] xs:w-[76vw] md:w-auto cursor-pointer ${getCardStyle()}`}
     >
       <div>
         {/* 2026 Digital Member Pass Header Bar */}
@@ -61,13 +61,13 @@ export default function PricingCard({ tier, activePricingLabel, priceUnit, isSel
             <div className="flex items-center gap-2">
               {/* Micro EMV Chip Graphic */}
               <div className="w-5 h-3.5 rounded bg-amber-400/20 border border-amber-400/40 flex items-center justify-center">
-                <div className="w-2.5 h-1.5 border border-amber-400/60 rounded-2xs" />
+                <div className="w-2.5 h-1.5 border border-amber-400/60 rounded-[2px]" />
               </div>
               <span className={`font-bold ${isObsidian ? "text-amber-300" : isGold ? "text-[#F5A623]" : "text-neutral-500 dark:text-neutral-300"}`}>
                 {tier.passType === "gold" ? "GOLD PASS • TIER 02" : tier.passType === "obsidian" ? "VIP OBSIDIAN • TIER 03" : "SILVER PASS • TIER 01"}
               </span>
             </div>
-            <span className="text-[9px] text-neutral-400 dark:text-neutral-500">2026 PASS</span>
+            <span className="text-[9px] text-neutral-400 dark:text-neutral-500">2027 PASS</span>
           </div>
         )}
 
@@ -163,7 +163,7 @@ export default function PricingCard({ tier, activePricingLabel, priceUnit, isSel
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className={`w-full min-h-[44px] py-3 rounded-full text-[11px] font-bold uppercase tracking-normal sm:tracking-wide text-center transition-all duration-150 flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 outline-none px-3.5 cursor-pointer whitespace-nowrap ${
+          className={`w-full min-h-[44px] py-3 rounded-full text-[11px] font-bold uppercase tracking-normal sm:tracking-wide leading-tight text-center transition-all duration-150 flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 outline-none px-4 cursor-pointer ${
             active || isGold
               ? "bg-[#F5A623] text-ink hover:bg-amber-400 shadow-md hover:shadow-lg"
               : isObsidian && isClub

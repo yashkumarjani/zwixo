@@ -5,11 +5,11 @@ import React, { useState } from "react";
 import { Sparkles } from "lucide-react";
 import CompareSlider from "./CompareSlider";
 import { SHOWCASE_ITEMS } from "../lib/constants";
+import { YOUTUBE_MEMORY_VIDEO_ID } from "../lib/seo";
 
 export default function Showcase() {
   const [activeIndex, setActiveIndex] = useState(0);
-  // Official ZWIXO AI Memory Video YouTube Shorts ID
-  const [youtubeVideoId] = useState<string>("eg8P8rim-WE");
+  const youtubeVideoId = YOUTUBE_MEMORY_VIDEO_ID;
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -35,7 +35,7 @@ export default function Showcase() {
   return (
     <section 
       id="showcase" 
-      className="pt-24 pb-20 bg-white dark:bg-ink text-ink dark:text-white relative overflow-hidden"
+      className="pt-24 pb-20 bg-white dark:bg-ink text-ink dark:text-white relative overflow-hidden scroll-mt-24"
     >
       <div className="responsive-container max-w-5xl mx-auto px-6 relative z-10">
         
@@ -55,7 +55,7 @@ export default function Showcase() {
         {/* Sliders Grid: Mobile Snap-scroll with peeking, Desktop 4-column Grid */}
         <div 
           onScroll={handleScroll}
-          className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-5 scrollbar-none pb-4 md:pb-0 px-6 -mx-6 md:px-0 md:mx-0"
+          className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-5 no-scrollbar pb-4 md:pb-0 px-6 -mx-6 md:px-0 md:mx-0"
         >
           {SHOWCASE_ITEMS.map((item) => (
             <div 
@@ -139,25 +139,13 @@ export default function Showcase() {
                 className="w-full max-w-[310px] sm:max-w-[340px] aspect-[9/16] rounded-[32px] bg-neutral-950 border border-neutral-800 overflow-hidden relative shadow-2xl group flex items-center justify-center z-20 transition-all duration-300 hover:border-[#F5A623]/50 hover:shadow-[#F5A623]/10 outline-none"
               >
                 {/* Embedded YouTube Iframe - Always mounted in DOM for fast mobile readiness */}
-                {youtubeVideoId ? (
-                  <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}?playsinline=1&rel=0&modestbranding=1&enablejsapi=1${isPlaying ? "&autoplay=1" : ""}`}
-                    title="ZWIXO AI Memory Video Showcase"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="w-full h-full border-0 relative z-10"
-                  />
-                ) : (
-                  <video
-                    controls
-                    playsInline
-                    poster="/images/afterRestore.PNG"
-                    className="w-full h-full object-cover relative z-10"
-                  >
-                    <source src="/videos/memory-video.mp4" type="video/mp4" />
-                    Your browser does not support HTML5 video.
-                  </video>
-                )}
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}?playsinline=1&rel=0&modestbranding=1&enablejsapi=1${isPlaying ? "&autoplay=1" : ""}`}
+                  title="ZWIXO AI Memory Video Showcase"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="w-full h-full border-0 relative z-10"
+                />
 
                 {/* Initial Touch Overlay: Fades out on tap to allow direct touch controls */}
                 {!isPlaying && (
@@ -174,9 +162,11 @@ export default function Showcase() {
                     <img 
                       src={`https://img.youtube.com/vi/${youtubeVideoId}/hqdefault.jpg`} 
                       alt="ZWIXO AI Memory Video Showcase"
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-100 pointer-events-none"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/images/afterRestore.PNG";
+                        (e.target as HTMLImageElement).src = "/images/afterRestore.webp";
                       }}
                     />
 

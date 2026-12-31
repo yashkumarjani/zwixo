@@ -16,7 +16,7 @@ export default function Hero() {
   return (
     <section 
       id="hero" 
-      className="relative min-h-[90vh] lg:min-h-screen flex flex-col justify-between overflow-hidden bg-white dark:bg-ink select-none pt-28 pb-8 transition-colors duration-300"
+      className="relative min-h-[90vh] lg:min-h-screen flex flex-col justify-between overflow-hidden bg-white dark:bg-ink select-none pt-32 sm:pt-36 pb-8 transition-colors duration-300"
     >
       {/* Ambient Radial Background Glows */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#F5A623]/10 rounded-full blur-3xl pointer-events-none z-0" />
@@ -55,20 +55,28 @@ export default function Hero() {
               </span>
             </div>
 
-            {/* ZWIXO Main Wordmark */}
-            <h1 
-              className="font-black tracking-tighter text-ink dark:text-white leading-none select-none -tracking-[0.04em]"
-              style={{ fontSize: "clamp(3.5rem, 8vw, 6.5rem)" }}
-            >
-              ZWI<span className="text-[#F5A623]">X</span>O
+            {/* ZWIXO Main Wordmark + Visible Descriptive H1 for Users, Google & AI */}
+            <h1 className="flex flex-col items-center lg:items-start gap-3">
+              <span
+                className="font-black tracking-tighter text-ink dark:text-white leading-none select-none -tracking-[0.04em]"
+                style={{ fontSize: "clamp(3.5rem, 8vw, 6.5rem)" }}
+              >
+                ZWI<span className="text-[#F5A623]">X</span>O
+              </span>
+              <span
+                className="font-semibold text-neutral-700 dark:text-neutral-200 max-w-xl leading-snug text-balance tracking-normal"
+                style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.35rem)" }}
+              >
+                Photo Restoration, Business Marketing Posters &amp; Celebration Studio in Ahmedabad
+              </span>
             </h1>
 
             {/* Tagline Subtitle */}
-            <p 
-              className="font-normal text-neutral-600 dark:text-neutral-300 mt-4 mb-6 max-w-xl leading-relaxed text-balance"
-              style={{ fontSize: "clamp(1rem, 2vw, 1.25rem)" }}
+            <p
+              className="font-normal text-neutral-600 dark:text-neutral-400 mt-3 mb-6 max-w-xl leading-relaxed text-balance"
+              style={{ fontSize: "clamp(0.95rem, 1.8vw, 1.05rem)" }}
             >
-              Photo Restoration, Business Marketing &amp; Celebration Art — Restored &amp; Designed directly on WhatsApp.
+              Hand-crafted designs &amp; Free AI motion videos — ordered and delivered directly on WhatsApp in 24 hours.
             </p>
 
             {/* Stat Counters: 1,250+ Restored, 24h Delivery, 4.9 Rating */}

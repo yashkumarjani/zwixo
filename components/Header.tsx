@@ -2,6 +2,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { m, AnimatePresence, useReducedMotion, useScroll } from "framer-motion";
 import { useTheme } from "../hooks/useTheme";
 import { useScrollTo } from "../hooks/useScrollTo";
@@ -15,6 +17,8 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const scrollTo = useScrollTo();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   const shouldReduceMotion = useReducedMotion();
 
@@ -82,9 +86,12 @@ export default function Header() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMobileMenuOpen]);
 
-  const handleScrollToSection = (id: string) => {
+  const handleScrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     setIsMobileMenuOpen(false);
-    scrollTo(id);
+    if (isHome) {
+      e.preventDefault();
+      scrollTo(id);
+    }
   };
 
   return (
@@ -92,7 +99,7 @@ export default function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-200 ${
           isScrolled || isMobileMenuOpen
-            ? "bg-white/95 dark:bg-ink/95 backdrop-blur-md border-b border-neutral-200/60 dark:border-neutral-850 shadow-sm"
+            ? "bg-white/95 dark:bg-ink/95 backdrop-blur-md border-b border-neutral-200/60 dark:border-neutral-800 shadow-sm"
             : "bg-white/80 dark:bg-ink/80 backdrop-blur-sm border-b border-neutral-100 dark:border-neutral-900"
         }`}
       >
@@ -101,10 +108,14 @@ export default function Header() {
 
         <div className="responsive-container flex items-center justify-between py-3.5 sm:py-4">
           {/* Logo 2026 Fix: ZWI[X]O brackets removed, X in saffron with tight letter-spacing */}
-          <button
-            onClick={() => {
+          <Link
+            href="/"
+            onClick={(e) => {
               setIsMobileMenuOpen(false);
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              if (isHome) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
             }}
             className="flex items-center gap-3 cursor-pointer select-none text-left focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-xl p-1"
             aria-label="ZWIXO Homepage"
@@ -125,19 +136,26 @@ export default function Header() {
                 Memory Studio
               </span>
             </div>
-          </button>
+          </Link>
 
-          {/* Desktop Navigation links 2026 Fix: gap-8, text-sm font-medium tracking-wide, opacity hover transitions */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-neutral-600 dark:text-neutral-400">
+          {/* Desktop Navigation links: real <Link> anchors for crawling & multi-page navigation */}
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7 text-sm font-medium tracking-wide text-neutral-600 dark:text-neutral-400">
             {NAV_ITEMS.map((item) => (
-              <button
+              <Link
                 key={item}
-                onClick={() => handleScrollToSection(item)}
+                href={`/#${item}`}
+                onClick={(e) => handleScrollToSection(e, item)}
                 className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors duration-200 cursor-pointer capitalize py-1 focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-md px-1"
               >
                 {item}
-              </button>
+              </Link>
             ))}
+            <Link
+              href="/guides"
+              className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors duration-200 py-1 focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-md px-1"
+            >
+              Guides
+            </Link>
           </nav>
 
           {/* Action Buttons & Hamburger */}
@@ -164,7 +182,7 @@ export default function Header() {
               href={`https://wa.me/918320870517?text=${encodeURIComponent("Hi ZWIXO, I want to order a design package.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center text-sm px-4 py-1.5 rounded-full border border-[#F5A623] text-[#F5A623] hover:bg-[#F5A623] hover:text-white transition-all duration-200 font-semibold focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center text-sm px-4 py-1.5 rounded-full border border-[#F5A623] text-amber-700 dark:text-[#F5A623] hover:bg-[#F5A623] hover:text-ink transition-all duration-200 font-semibold focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 cursor-pointer"
               aria-label="Order on WhatsApp"
             >
               Order Now
@@ -212,19 +230,40 @@ export default function Header() {
             exit="exit"
             className="fixed inset-0 z-50 bg-white dark:bg-ink flex flex-col pt-24 pb-8 px-6 overflow-y-auto md:hidden"
           >
-            <nav className="flex flex-col gap-5 text-xl font-bold tracking-tight text-neutral-800 dark:text-neutral-200">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-5 text-xl font-bold tracking-tight text-neutral-800 dark:text-neutral-200">
               {NAV_ITEMS.map((item) => (
-                <button
+                <Link
                   key={item}
-                  onClick={() => handleScrollToSection(item)}
+                  href={`/#${item}`}
+                  onClick={(e) => handleScrollToSection(e, item)}
                   className="text-left py-4 hover:text-[#F5A623] dark:hover:text-[#F5A623] transition-colors capitalize border-b border-neutral-100 dark:border-neutral-900 flex justify-between items-center cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-lg px-1"
                 >
                   <span>{item}</span>
                   <svg className="w-4 h-4 text-[#F5A623]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7"></path>
                   </svg>
-                </button>
+                </Link>
               ))}
+              <Link
+                href="/guides"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-left py-4 hover:text-[#F5A623] dark:hover:text-[#F5A623] transition-colors border-b border-neutral-100 dark:border-neutral-900 flex justify-between items-center cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-lg px-1"
+              >
+                <span>Guides &amp; FAQs</span>
+                <svg className="w-4 h-4 text-[#F5A623]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </Link>
+              <Link
+                href="/about"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-left py-4 hover:text-[#F5A623] dark:hover:text-[#F5A623] transition-colors border-b border-neutral-100 dark:border-neutral-900 flex justify-between items-center cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-lg px-1"
+              >
+                <span>About ZWIXO</span>
+                <svg className="w-4 h-4 text-[#F5A623]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </Link>
             </nav>
 
             <div className="mt-12">
@@ -232,7 +271,7 @@ export default function Header() {
                 href={`https://wa.me/918320870517?text=${encodeURIComponent("Hi ZWIXO, I want to order a design package.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 bg-[#F5A623] text-white hover:bg-amber-500 text-sm font-semibold rounded-full flex items-center justify-center gap-2 shadow-sm focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 min-h-[44px] cursor-pointer"
+                className="w-full py-3 bg-[#F5A623] text-ink hover:bg-amber-400 text-sm font-bold rounded-full flex items-center justify-center gap-2 shadow-sm focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 min-h-[44px] cursor-pointer"
                 aria-label="Order on WhatsApp"
               >
                 <span>Order Now</span>

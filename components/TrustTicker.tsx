@@ -42,7 +42,7 @@ export default function TrustTicker() {
   const marqueeItems = [...TRUST_ITEMS, ...TRUST_ITEMS];
 
   return (
-    <section className="w-full bg-gradient-to-r from-white via-neutral-50 to-white dark:from-ink dark:via-[#121215] dark:to-ink border-y border-neutral-200/60 dark:border-neutral-850 py-4 select-none overflow-hidden relative transition-colors duration-300">
+    <section className="w-full bg-gradient-to-r from-white via-neutral-50 to-white dark:from-ink dark:via-[#121215] dark:to-ink border-y border-neutral-200/60 dark:border-neutral-800 py-4 select-none overflow-hidden relative transition-colors duration-300">
       
       {/* Subtle Side Blur Overlays for Infinite Fade Edge Effect */}
       <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-white dark:from-ink to-transparent z-10 pointer-events-none" />

@@ -173,7 +173,7 @@ export default function ClubModal() {
                       FOREVER PASS
                     </span>
                     <span className="text-[8px] font-mono tracking-widest text-amber-400/80 uppercase">
-                      VIP 2026 EDITION
+                      VIP 2027 EDITION
                     </span>
                   </div>
                 </div>
@@ -202,7 +202,7 @@ export default function ClubModal() {
               </div>
 
               {/* Eligible Occasions Pill Ticker */}
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-1 text-[10px] text-amber-200/90 font-medium">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 text-[10px] text-amber-200/90 font-medium">
                 <span className="px-2 py-0.5 rounded-md bg-amber-400/10 shrink-0">🎂 Birthdays</span>
                 <span className="px-2 py-0.5 rounded-md bg-amber-400/10 shrink-0">💑 Anniversaries</span>
                 <span className="px-2 py-0.5 rounded-md bg-amber-400/10 shrink-0">✈️ Visa Wishes</span>
@@ -235,7 +235,7 @@ export default function ClubModal() {
             <div className="mt-5 flex flex-col items-center gap-2 relative z-10">
               <button
                 onClick={handleExplore}
-                className="w-full py-4 rounded-full bg-gradient-to-r from-[#F5A623] via-amber-500 to-[#F5A623] hover:from-amber-500 hover:to-amber-600 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(245,166,35,0.35)] hover:shadow-[0_15px_30px_rgba(245,166,35,0.45)] transition-all cursor-pointer active:scale-[0.98]"
+                className="w-full py-4 rounded-full bg-gradient-to-r from-[#F5A623] via-amber-400 to-[#F5A623] hover:from-amber-400 hover:to-amber-500 text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(245,166,35,0.35)] hover:shadow-[0_15px_30px_rgba(245,166,35,0.45)] transition-all cursor-pointer active:scale-[0.98]"
               >
                 <span>Claim Your Family Pass</span>
                 <ArrowRight className="w-4 h-4" />
