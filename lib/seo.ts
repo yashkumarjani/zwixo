@@ -12,7 +12,7 @@ export const FOUNDER_NAME = "Gautami";
 export const WHATSAPP_NUMBER = "918320870517";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const INSTAGRAM_URL = "https://www.instagram.com/zwixostudio";
-export const OG_IMAGE_URL = `${SITE_URL}/images/logo_preview.png`;
+export const OG_IMAGE_URL = `${SITE_URL}/images/og-preview-v2.png`;
 export const YOUTUBE_MEMORY_VIDEO_ID = "eg8P8rim-WE";
 
 export const SERVICE_ROUTE_MAP: Record<string, string> = {
