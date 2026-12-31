@@ -3,6 +3,13 @@ import type { ShowcaseExample, ServicePricingGroup, Testimonial } from "../types
 
 export const NAV_ITEMS = ["services", "showcase", "pricing", "testimonials"] as const;
 
+export const WHATSAPP_NUMBER_DISPLAY = "8320870517";
+export const BUSINESS_MARKETING_DEMO_WA_TEXT =
+  "Hi ZWIXO, mujhe apne business ke liye Business Marketing ka FREE DEMO dekhna hai.";
+export const BUSINESS_MARKETING_CTA_LABEL = "Get Free DEMO on WhatsApp";
+export const BUSINESS_MARKETING_NOTE =
+  "Print, flex banners, and editable master files are not included.";
+
 export const SHOWCASE_ITEMS: ShowcaseExample[] = [
   {
     title: "Restored photos",
@@ -26,11 +33,11 @@ export const SHOWCASE_ITEMS: ShowcaseExample[] = [
     afterLabel: "Milestone"
   },
   {
-    title: "Product marketing",
+    title: "Business Marketing",
     beforeImg: "/images/beforeProductV5.jpg",
     afterImg: "/images/afterProductV5.jpg",
     beforeLabel: "Raw Phone Photo",
-    afterLabel: "Studio Poster"
+    afterLabel: "Brand Poster"
   }
 ];
 
@@ -203,40 +210,62 @@ export const PRICING_GROUPS: ServicePricingGroup[] = [
     ]
   },
   {
-    id: "product-marketing",
-    label: "Product Marketing",
+    id: "business-marketing",
+    label: "Business Marketing",
     emoji: "🛍️",
     tiers: [
       {
-        name: "Starter Product Pack",
-        price: "₹1,999",
+        name: "3 Months Package",
+        price: "₹2,999",
+        subLabel: "8 soft-copy posters per month • Custom brand theme",
+        savingsText: "Approx. ₹125 per poster",
         features: [
-          "3 Full HD Product Marketing Posters",
-          "🎁 1 FREE 10s Full HD AI Video Reel",
-          "⚡ 24-Hour Express Delivery",
-          "Full HD Print-Ready Files"
-        ]
+          "24 Total Soft-Copy Posters (8 posters per month)",
+          "🎁 1 Free AI Video",
+          "⚡ 24 Hours Express Delivery",
+          "Custom Theme (business info & logo)",
+          "Digital Soft-Copy Files (4:5 / 9:16 for WhatsApp & Instagram)"
+        ],
+        note: BUSINESS_MARKETING_NOTE,
+        ctaLabel: BUSINESS_MARKETING_CTA_LABEL,
+        ctaSubLabel: `WhatsApp: ${WHATSAPP_NUMBER_DISPLAY}`,
+        waMessage: BUSINESS_MARKETING_DEMO_WA_TEXT
       },
       {
-        name: "Growth Promo Pack",
-        price: "₹3,499",
-        isPopular: true,
-        features: [
-          "6 Full HD Product Posters / Offer Banners",
-          "🎁 2 FREE 10s Full HD AI Video Reels",
-          "⚡ 24 to 48 Hours Delivery",
-          "1 Revision per design + Master Files"
-        ]
-      },
-      {
-        name: "Pro Business Bundle",
+        name: "6 Months Package",
         price: "₹5,499",
+        subLabel: "8 soft-copy posters per month • Custom brand theme",
+        savingsText: "Approx. ₹115 per poster",
         features: [
-          "12 Full HD Product Posters / Offer Banners",
-          "🎁 3 FREE 10s Full HD AI Video Reels",
-          "⚡ 48-Hour Priority Delivery",
-          "Flexible monthly delivery schedule"
-        ]
+          "48 Total Soft-Copy Posters (8 posters per month)",
+          "🎁 2 Free AI Videos",
+          "⚡ 24 Hours Express Delivery",
+          "Custom Theme (business info & logo)",
+          "Digital Soft-Copy Files (4:5 / 9:16 for WhatsApp & Instagram)"
+        ],
+        note: BUSINESS_MARKETING_NOTE,
+        ctaLabel: BUSINESS_MARKETING_CTA_LABEL,
+        ctaSubLabel: `WhatsApp: ${WHATSAPP_NUMBER_DISPLAY}`,
+        waMessage: BUSINESS_MARKETING_DEMO_WA_TEXT
+      },
+      {
+        name: "12 Months Package",
+        price: "₹9,999",
+        isPopular: true,
+        badge: "Best Value",
+        subLabel: "8 soft-copy posters per month • Custom brand theme",
+        savingsText: "Approx. ₹104 per poster",
+        features: [
+          "96 Total Soft-Copy Posters (8 posters per month)",
+          "🎁 3 Free AI Videos",
+          "⚡ 24 Hours Express Delivery",
+          "Custom Theme (business info & logo)",
+          "Digital Soft-Copy Files (4:5 / 9:16 for WhatsApp & Instagram)"
+        ],
+        note: BUSINESS_MARKETING_NOTE,
+        ctaLabel: BUSINESS_MARKETING_CTA_LABEL,
+        ctaSubLabel: `WhatsApp: ${WHATSAPP_NUMBER_DISPLAY}`,
+        waMessage: BUSINESS_MARKETING_DEMO_WA_TEXT
       }
     ]
   }
@@ -298,6 +327,7 @@ export interface ServicesData {
   description: string;
   benefit: string;
   waText: string;
+  ctaLabel?: string;
   gridClass: string;
 }
 
@@ -333,13 +363,14 @@ export const SERVICES: ServicesData[] = [
     gridClass: "bento-area-c",
   },
   {
-    id: "product-marketing",
+    id: "business-marketing",
     iconName: "bag",
-    tagBadge: "🎁 FREE AI Reel Ads",
-    title: "Product Marketing & AI Video",
-    description: "Transform raw product photos into Full HD Marketing Posters & 10s AI Video Reel Ads to explode your business sales.",
-    benefit: "Turn product photos into high-converting reel ads.",
-    waText: "Hi ZWIXO, I want to get Product Marketing Posters & FREE AI Video Reels for my business!",
+    tagBadge: "🎁 Free AI Videos",
+    title: "Business Marketing",
+    description: "Custom Brand Posters & AI Videos for Local Businesses. Every poster follows a custom theme matched to your business info and logo for consistent branding. 100% digital soft-copy service (8 posters per month).",
+    benefit: "Brand consistency • 24 Hours Express Delivery",
+    waText: BUSINESS_MARKETING_DEMO_WA_TEXT,
+    ctaLabel: "Get Free DEMO",
     gridClass: "bento-area-d",
   }
 ];

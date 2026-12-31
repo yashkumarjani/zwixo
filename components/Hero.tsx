@@ -68,7 +68,7 @@ export default function Hero() {
               className="font-normal text-neutral-600 dark:text-neutral-300 mt-4 mb-6 max-w-xl leading-relaxed text-balance"
               style={{ fontSize: "clamp(1rem, 2vw, 1.25rem)" }}
             >
-              Photo Restoration, Product Marketing & Celebration Art — Restored & Designed directly on WhatsApp.
+              Photo Restoration, Business Marketing &amp; Celebration Art — Restored &amp; Designed directly on WhatsApp.
             </p>
 
             {/* Stat Counters: 1,250+ Restored, 24h Delivery, 4.9 Rating */}

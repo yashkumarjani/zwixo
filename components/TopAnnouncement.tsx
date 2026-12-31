@@ -21,10 +21,10 @@ export default function TopAnnouncement() {
         {/* Crisp White Text with Saffron Highlights */}
         <span className="text-neutral-200 font-semibold leading-tight">
           <span className="sm:hidden">
-            Get <strong className="text-[#F5A623] font-bold">100% FREE AI Video Reel</strong> on Restoration & Marketing!
+            <strong className="text-[#F5A623] font-bold">Free AI Video:</strong> Restoration &amp; Business Marketing!
           </span>
           <span className="hidden sm:inline">
-            Get a <strong className="text-[#F5A623] font-bold">100% FREE AI Video Reel</strong> with Photo Restoration & Product Marketing orders!
+            Get a <strong className="text-[#F5A623] font-bold">100% FREE AI Video</strong> with Photo Restoration &amp; Business Marketing packages!
           </span>
         </span>
 

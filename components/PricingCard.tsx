@@ -7,12 +7,16 @@ import type { PricingCardProps } from "../types";
 
 export default function PricingCard({ tier, activePricingLabel, priceUnit, isSelected, onSelect }: PricingCardProps) {
   const isClub = priceUnit === "/ year";
-  const waMessage = isClub
-    ? `Hi ZWIXO, I want to join the ${tier.name} (${activePricingLabel}) membership plan.`
-    : `Hi ZWIXO, I want to order the ${tier.name} (${activePricingLabel}) package.`;
-  const waButtonLabel = isClub
-    ? `Join ${tier.name} on WhatsApp`
-    : `Order ${tier.name} on WhatsApp`;
+  const waMessage =
+    tier.waMessage ??
+    (isClub
+      ? `Hi ZWIXO, I want to join the ${tier.name} (${activePricingLabel}) membership plan.`
+      : `Hi ZWIXO, I want to order the ${tier.name} (${activePricingLabel}) package.`);
+  const waButtonLabel =
+    tier.ctaLabel ??
+    (isClub
+      ? `Join ${tier.name} on WhatsApp`
+      : `Order ${tier.name} on WhatsApp`);
 
   const active = isSelected !== undefined ? isSelected : !!tier.isPopular;
 
@@ -69,14 +73,14 @@ export default function PricingCard({ tier, activePricingLabel, priceUnit, isSel
 
         {/* Header */}
         <div className="mb-6">
-          <div className="flex items-center justify-between">
-            <h3 className={`text-lg font-bold flex items-center gap-2 ${isObsidian && isClub ? "text-white" : "text-ink dark:text-white"}`}>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className={`text-lg font-bold leading-snug ${isObsidian && isClub ? "text-white" : "text-ink dark:text-white"}`}>
               <span>{tier.name}</span>
             </h3>
             {tier.badge ? (
-              <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest border ${
+              <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest border whitespace-nowrap shrink-0 ${
                 isGold 
-                  ? "bg-[#F5A623]/15 text-[#F5A623] border-[#F5A623]/30" 
+                  ? "bg-[#F5A623]/15 text-amber-700 dark:text-[#F5A623] border-[#F5A623]/30" 
                   : isObsidian 
                   ? "bg-amber-400/10 text-amber-300 border-amber-400/30"
                   : "bg-neutral-200/50 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700"
@@ -84,11 +88,11 @@ export default function PricingCard({ tier, activePricingLabel, priceUnit, isSel
                 {tier.badge}
               </span>
             ) : tier.isPopular ? (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F5A623]/10 text-[#F5A623] text-[9px] font-bold uppercase tracking-widest border border-[#F5A623]/20">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F5A623]/10 text-amber-700 dark:text-[#F5A623] text-[9px] font-bold uppercase tracking-widest border border-[#F5A623]/20 whitespace-nowrap shrink-0">
                 Most Popular
               </span>
             ) : active ? (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F5A623]/10 text-[#F5A623] text-[9px] font-bold uppercase tracking-widest border border-[#F5A623]/20">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F5A623]/10 text-amber-700 dark:text-[#F5A623] text-[9px] font-bold uppercase tracking-widest border border-[#F5A623]/20 whitespace-nowrap shrink-0">
                 Selected
               </span>
             ) : null}
@@ -101,12 +105,12 @@ export default function PricingCard({ tier, activePricingLabel, priceUnit, isSel
               <span className={`text-xs font-semibold ${isObsidian && isClub ? "text-neutral-400" : "text-neutral-500 dark:text-neutral-400"}`}>{priceUnit}</span>
             </div>
             <span className={`text-xs font-medium tracking-wide mt-1 ${isObsidian && isClub ? "text-neutral-400" : "text-neutral-400 dark:text-neutral-500"}`}>
-              {isClub ? "Annual Pass • 365 Days Validity" : "One-time • No subscription"}
+              {tier.subLabel ?? (isClub ? "Annual Pass • 365 Days Validity" : "One-time • No subscription")}
             </span>
 
-            {/* Savings Pill */}
-            {isClub && tier.savingsText && (
-              <div className="mt-2.5 inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
+            {/* Savings / Per-unit Value Pill */}
+            {tier.savingsText && (
+              <div className="mt-2.5 inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold">
                 <span>⚡</span>
                 <span>{tier.savingsText}</span>
               </div>
@@ -148,26 +152,37 @@ export default function PricingCard({ tier, activePricingLabel, priceUnit, isSel
 
       {/* Button and rating support */}
       <div>
+        {tier.note && (
+          <p className="text-[11px] leading-snug text-neutral-500 dark:text-neutral-400 mb-3.5 text-center">
+            *{tier.note}
+          </p>
+        )}
+
         <a
           href={`https://wa.me/918320870517?text=${encodeURIComponent(waMessage)}`}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className={`w-full min-h-[44px] py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-center transition-all duration-150 flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 outline-none px-4 cursor-pointer ${
+          className={`w-full min-h-[44px] py-3 rounded-full text-[11px] font-bold uppercase tracking-normal sm:tracking-wide text-center transition-all duration-150 flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 outline-none px-3.5 cursor-pointer whitespace-nowrap ${
             active || isGold
-              ? "bg-[#F5A623] text-white hover:bg-amber-500 shadow-md hover:shadow-lg"
+              ? "bg-[#F5A623] text-ink hover:bg-amber-400 shadow-md hover:shadow-lg"
               : isObsidian && isClub
-              ? "bg-neutral-800 text-white hover:bg-[#F5A623] hover:text-white"
-              : "bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-[#F5A623] hover:text-white"
+              ? "bg-neutral-800 text-white hover:bg-[#F5A623] hover:text-ink"
+              : "bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-[#F5A623] hover:text-ink"
           }`}
-          aria-label={waButtonLabel}
+          aria-label={tier.ctaSubLabel ? `${waButtonLabel} (${tier.ctaSubLabel})` : waButtonLabel}
         >
           <span>{waButtonLabel}</span>
-          <MessageSquare className="w-4 h-4" />
+          <MessageSquare className="w-3.5 h-3.5 shrink-0" />
         </a>
 
-        {/* Direct customer social proof below button */}
-        <div className="mt-3 text-center">
+        {/* Direct customer social proof + optional WhatsApp number line below button */}
+        <div className="mt-3 text-center space-y-1">
+          {tier.ctaSubLabel && (
+            <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 block">
+              {tier.ctaSubLabel}
+            </span>
+          )}
           <span className={`text-xs font-semibold flex items-center justify-center gap-1 ${isObsidian && isClub ? "text-neutral-400" : "text-neutral-400 dark:text-neutral-500"}`}>
             <span className="text-[#F5A623]">★</span> 4.9 · 200+ happy clients
           </span>

@@ -11,20 +11,20 @@ interface FAQItem {
 
 const FAQ_ITEMS: FAQItem[] = [
   {
-    question: "How do I send my photos for restoration or product marketing?",
-    answer: "Simply click any WhatsApp button on our website! Attach your raw photo or product image directly in the WhatsApp chat along with your package choice. No complex sign-up or app downloads required — Gautami will respond within minutes."
+    question: "How do I send my details for Photo Restoration or Business Marketing?",
+    answer: "Simply click any WhatsApp button on our website! Attach your raw photo — or share your business info and logo for a custom brand theme — directly in the WhatsApp chat. No complex sign-up or app downloads required — Gautami will respond within minutes."
   },
   {
-    question: "Will my personal family photos and product designs stay private?",
-    answer: "100% Confidential & Secure. Your personal family photographs, baby pictures, and unreleased business product designs are strictly private. We never publish or feature customer photos without your explicit written consent."
+    question: "Will my personal family photos and business designs stay private?",
+    answer: "100% Confidential & Secure. Your personal family photographs, baby pictures, and business branding assets are strictly private. We never publish or feature customer photos without your explicit written consent."
   },
   {
-    question: "Is the AI Animated Memory & Product Video Reel really 100% FREE?",
-    answer: "Yes! Every Photo Restoration order includes a 100% FREE AI Animated Memory Video bonus gift. Similarly, all Product Marketing packages include FREE 10s Full HD AI Product Video Reel Ads!"
+    question: "Are the AI Videos really 100% FREE?",
+    answer: "Yes! Every Photo Restoration order includes a 100% FREE AI Animated Memory Video bonus gift. Similarly, Business Marketing packages include Free AI Videos: 1 Free AI Video with 3 Months Package, 2 Free AI Videos with 6 Months Package, and 3 Free AI Videos with 12 Months Package."
   },
   {
-    question: "What file format and resolution will I receive?",
-    answer: "You will receive Full HD Print-Ready Digital Master Files (PNG/JPG up to A3/A2 print sizes) + 1080p Full HD MP4 Video Reels delivered directly over WhatsApp."
+    question: "What file format will I receive? Are print or editable master files included?",
+    answer: "Business Marketing is a 100% digital soft-copy service — you receive ready-to-post digital soft-copy files in 4:5 and 9:16 formats for WhatsApp and Instagram, plus MP4 AI Videos delivered directly over WhatsApp. Print, flex banners, and editable master/source files are NOT included. (Other services like Photo Restoration continue to be delivered in high-resolution digital formats.)"
   },
   {
     question: "What if I need modifications or changes after delivery?",

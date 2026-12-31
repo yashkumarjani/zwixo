@@ -106,7 +106,7 @@ export default function Services() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-bold bg-[#F5A623] text-ink px-3.5 py-1.5 rounded-full hover:bg-amber-400 transition-all duration-200 cursor-pointer shadow-sm group-hover:scale-105"
                   >
-                    Order <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                    {service.ctaLabel ?? "Order"} <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </a>
                 </div>
               </div>

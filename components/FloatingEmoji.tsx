@@ -5,6 +5,25 @@ import React, { useState, useEffect, useRef } from "react";
 import { m, useScroll, useTransform, useMotionValueEvent, useReducedMotion, AnimatePresence } from "framer-motion";
 import CartoonFace from "./CartoonFace";
 import { X } from "lucide-react";
+import {
+  PRICING_GROUPS,
+  BUSINESS_MARKETING_DEMO_WA_TEXT,
+  BUSINESS_MARKETING_CTA_LABEL,
+  WHATSAPP_NUMBER_DISPLAY,
+} from "../lib/constants";
+
+const businessMarketingGroup = PRICING_GROUPS.find((g) => g.id === "business-marketing");
+const businessMarketingPricing = (businessMarketingGroup?.tiers ?? []).map((tier, idx) => ({
+  id: tier.name.toLowerCase().replace(/\s+/g, "-"),
+  name: tier.name,
+  price: tier.price,
+  detail:
+    idx === 0
+      ? "24 Posters (8 per month) + 1 Free AI Video • ~₹125 per poster"
+      : idx === 1
+      ? "48 Posters (8 per month) + 2 Free AI Videos • ~₹115 per poster"
+      : "96 Posters (8 per month) + 3 Free AI Videos • ~₹104 per poster",
+}));
 
 // Pricing details map matching project constants with dynamic WhatsApp query generators
 const SERVICE_DETAILS = {
@@ -51,18 +70,14 @@ const SERVICE_DETAILS = {
     ctaLabel: "Order Milestone Cards on WhatsApp",
   },
   product: {
-    title: "Product Marketing Posters & AI Reels",
+    title: "Business Marketing",
     emoji: "🛍️",
-    desc: "Transform raw phone product photos into Full HD Studio Marketing Posters + FREE 10s AI Product Video Reel Ads for your business.",
-    pricing: [
-      { id: "starter", name: "Starter Product Pack", price: "₹1,999", detail: "2 Studio Posters + 1 FREE 10s AI Product Reel Ad" },
-      { id: "growth", name: "Growth Promo Pack", price: "₹3,499", detail: "5 Studio Posters + 2 FREE 10s AI Product Reel Ads (Popular)" },
-      { id: "pro", name: "Pro Business Bundle", price: "₹5,499", detail: "10 Studio Posters + 3 FREE 10s AI Product Reel Ads" },
-    ],
-    defaultSelected: "growth",
-    delivery: "Delivered within 24 to 48 hours",
-    whatsappText: (tierName: string, tierPrice: string) => `Hi Zwixo! I want to order the ${tierName} (${tierPrice}) package for Product Marketing. Please guide me on sending raw photos.`,
-    ctaLabel: "Order Product Marketing via WhatsApp",
+    desc: "Custom brand posters & AI videos matched to your business info & logo. 100% digital soft-copy (4:5 / 9:16). No print or master files.",
+    pricing: businessMarketingPricing,
+    defaultSelected: businessMarketingPricing[2]?.id ?? "12-months-package",
+    delivery: "24 Hours Express Delivery",
+    whatsappText: () => BUSINESS_MARKETING_DEMO_WA_TEXT,
+    ctaLabel: BUSINESS_MARKETING_CTA_LABEL,
   },
   custom: {
     title: "Custom Order / Chat",
@@ -95,7 +110,7 @@ const CHAT_OPTIONS = [
     serviceKey: "baby" as const,
   },
   {
-    label: "Product Marketing Posters + FREE Reel",
+    label: "Business Marketing (Posters + Free AI Videos)",
     emoji: "🛍️",
     serviceKey: "product" as const,
   },
@@ -417,7 +432,7 @@ function ChatWindow({ chatRef, onClose }: ChatWindowProps) {
                 className="flex flex-col items-start space-y-2.5"
               >
                 <div className="px-4 py-2.5 rounded-[18px] rounded-tl-[4px] bg-neutral-100 dark:bg-neutral-900 text-xs text-ink dark:text-neutral-200 max-w-[85%] leading-relaxed">
-                  We restore old family photos, design wedding countdowns, baby milestone cards, and product marketing AI reel ads. Select a service to see details and pricing!
+                  We restore old family photos, design wedding countdowns, baby milestone cards, and custom business marketing posters &amp; AI videos. Select a service to see details and pricing!
                 </div>
 
                 {/* 1-Tap Quick Action Chips */}
@@ -426,13 +441,13 @@ function ChatWindow({ chatRef, onClose }: ChatWindowProps) {
                     onClick={() => handleSelectService("product")}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5A623]/10 border border-[#F5A623]/30 text-[#F5A623] text-[10px] font-bold whitespace-nowrap hover:bg-[#F5A623]/20 transition-colors cursor-pointer"
                   >
-                    🎁 Free Reel Offer
+                    🎁 Free AI Video
                   </button>
                   <button
                     onClick={() => handleSelectService("restoration")}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 text-[10px] font-bold whitespace-nowrap hover:border-[#F5A623] transition-colors cursor-pointer"
                   >
-                    ⚡ 24h Delivery
+                    ⚡ 24 Hours Delivery
                   </button>
                   <button
                     onClick={() => handleSelectService("custom")}
@@ -513,7 +528,9 @@ function ChatWindow({ chatRef, onClose }: ChatWindowProps) {
                 {/* AI Detail Bubble */}
                 <div className="px-4 py-3 rounded-[18px] rounded-tl-[4px] bg-neutral-100 dark:bg-neutral-900 text-xs text-ink dark:text-neutral-200 leading-relaxed space-y-2.5">
                   <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F5A623]/15 text-[#F5A623] text-[9px] font-black uppercase tracking-wider">
-                    ✨ Includes FREE AI Reel Video Gift
+                    {selectedService === "product"
+                      ? "✨ Free AI Videos • Digital Soft-Copy"
+                      : "✨ Includes FREE AI Reel Video Gift"}
                   </div>
                   <p className="font-medium">{SERVICE_DETAILS[selectedService].desc}</p>
                   
@@ -568,10 +585,15 @@ function ChatWindow({ chatRef, onClose }: ChatWindowProps) {
                         href={`https://wa.me/918320870517?text=${encodeURIComponent(whatsappMsg)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full text-center px-4 py-3 rounded-xl bg-[#F5A623] hover:bg-amber-500 active:scale-[0.98] transition-all text-xs font-black text-white shadow-md flex items-center justify-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+                        className="w-full text-center px-4 py-3 rounded-xl bg-[#F5A623] hover:bg-amber-400 active:scale-[0.98] transition-all text-xs font-black text-ink shadow-md flex items-center justify-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] whitespace-nowrap"
                       >
                         <span>{SERVICE_DETAILS[selectedService].ctaLabel} →</span>
                       </a>
+                      {selectedService === "product" && (
+                        <p className="text-[10px] text-center font-semibold text-neutral-400 dark:text-neutral-500">
+                          WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
+                        </p>
+                      )}
 
                       <button
                         onClick={handleBackToMenu}
@@ -596,7 +618,7 @@ function ChatWindow({ chatRef, onClose }: ChatWindowProps) {
           </svg>
           Direct to WhatsApp
         </span>
-        <span>48h Free Delivery</span>
+        <span>Fast WhatsApp Delivery</span>
       </div>
     </m.div>
   );

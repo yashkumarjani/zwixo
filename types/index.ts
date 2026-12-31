@@ -17,6 +17,11 @@ export interface PricingTier {
   badge?: string;
   savingsText?: string;
   passType?: "silver" | "gold" | "obsidian";
+  note?: string;
+  subLabel?: string;
+  ctaLabel?: string;
+  ctaSubLabel?: string;
+  waMessage?: string;
 }
 
 export interface ServicePricingGroup {

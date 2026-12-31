@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: "ZWIXO | WhatsApp-First Memory & Business Studio (Starts ₹249)",
-  description: "ZWIXO: India's premier WhatsApp-first studio. Photo Restorations (+ FREE AI Video), Wedding Countdowns, Baby Milestones, Product Marketing & Forever Moments Club. Express 24h WhatsApp delivery. Rated 4.9★ by 200+ clients.",
+  description: "ZWIXO: WhatsApp-first Photo Restoration, Wedding Countdowns, Baby Milestones & Business Marketing (₹2,999, Free AI Videos). 24 Hours Express Delivery. Rated 4.9★.",
   keywords: [
     "ZWIXO", 
     "Zwixo", 
@@ -33,10 +33,10 @@ export const metadata: Metadata = {
     "photo restoration Ahmedabad", 
     "wedding countdown posters", 
     "baby milestone cards", 
-    "product marketing posters",
-    "product marketing AI video",
-    "AI reel ads",
-    "D2C product posters",
+    "business marketing posters",
+    "business marketing AI video",
+    "custom brand posters for local businesses",
+    "Gujarat business marketing posters",
     "creative edit", 
     "Ahmedabad studio"
   ],
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "ZWIXO | WhatsApp-First Memory & Business Studio 🚀",
-    description: "Photo Restorations (₹499) + FREE AI Video, Wedding Countdowns (₹2,499), Baby Milestones (₹1,299), Product Ads (₹1,999) & Forever Moments Club (₹249). Rated 4.9★ (200+ Reviews). Express 24h WhatsApp Delivery!",
+    description: "Photo Restoration (₹499), Wedding Countdown (₹2,499), Baby Milestones (₹1,299) & Business Marketing (₹2,999 + Free AI Videos). 4.9★ Rated. 24 Hours Express Delivery!",
     url: "https://zwixo-memory-studio.netlify.app",
     siteName: "ZWIXO",
     locale: "en_IN",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "ZWIXO | Memory & Business Studio 🚀 (Starts ₹249)",
-    description: "Photo Restorations, Wedding Countdowns, Baby Milestones, Product Marketing & Forever Moments Club + FREE AI Video Reels. 4.9★ Rated. Express WhatsApp Delivery!",
+    description: "Photo Restorations, Wedding Countdowns, Baby Milestones, Business Marketing (Custom Brand Posters & AI Videos) & Forever Moments Club. 4.9★ Rated. 24 Hours Express WhatsApp Delivery!",
     site: "@zwixostudio",
     creator: "@zwixostudio",
     images: ["https://zwixo-memory-studio.netlify.app/images/logo_preview.png"],
@@ -109,7 +109,7 @@ const jsonLd = {
       "image": "https://zwixo-memory-studio.netlify.app/images/logo_preview.png",
       "url": "https://zwixo-memory-studio.netlify.app",
       "telephone": "+918320870517",
-      "priceRange": "₹249 - ₹5,999",
+      "priceRange": "₹249 - ₹9,999",
       "currenciesAccepted": "INR",
       "paymentAccepted": "UPI, Credit Card, Debit Card, Net Banking",
       "address": {
@@ -198,9 +198,9 @@ const jsonLd = {
           },
           {
             "@type": "Offer",
-            "name": "Product Marketing Posters & AI Video Ads",
-            "description": "Commercial-grade D2C and local business product banners + 9:16 vertical AI promotional reels engineered for Instagram and WhatsApp ads.",
-            "price": "1999",
+            "name": "Business Marketing — Custom Brand Posters & AI Videos",
+            "description": "Custom Brand Posters & AI Videos for Local Businesses. 100% digital soft-copy service (8 posters per month in 4:5 / 9:16 for WhatsApp & Instagram) with Free AI Videos and 24 Hours Express Delivery. Print, flex banners, and editable master files are not included.",
+            "price": "2999",
             "priceCurrency": "INR",
             "availability": "https://schema.org/InStock",
             "url": "https://zwixo-memory-studio.netlify.app"

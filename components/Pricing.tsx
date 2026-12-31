@@ -4,12 +4,11 @@
 import React, { useState, useRef } from "react";
 import { Sparkles, Clock, ShieldCheck } from "lucide-react";
 import PricingCard from "./PricingCard";
-import { PRICING_GROUPS } from "../lib/constants";
+import { PRICING_GROUPS, BUSINESS_MARKETING_NOTE } from "../lib/constants";
 
 export default function Pricing() {
   const [activeGroup, setActiveGroup] = useState<string>("forever-club");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [activeCardIndex, setActiveCardIndex] = useState(0);
   const pricingContainerRef = useRef<HTMLDivElement>(null);
 
   const activePricing = PRICING_GROUPS.find((group) => group.id === activeGroup) || PRICING_GROUPS[0];
@@ -19,7 +18,6 @@ export default function Pricing() {
   const handleGroupChange = (groupId: string) => {
     setActiveGroup(groupId);
     setIsDropdownOpen(false);
-    setActiveCardIndex(0);
     const found = PRICING_GROUPS.find((g) => g.id === groupId);
     const popIdx = found ? found.tiers.findIndex((t) => t.isPopular) : 1;
     setSelectedCardIndex(popIdx >= 0 ? popIdx : 1);
@@ -45,13 +43,11 @@ export default function Pricing() {
     if (maxScroll <= 0) return;
     const scrollRatio = target.scrollLeft / maxScroll;
     const index = Math.round(scrollRatio * (activePricing.tiers.length - 1));
-    setActiveCardIndex(index);
     setSelectedCardIndex(index);
   };
 
   const scrollToCard = (index: number) => {
     setSelectedCardIndex(index);
-    setActiveCardIndex(index);
     if (pricingContainerRef.current) {
       const cardWidth = pricingContainerRef.current.scrollWidth / activePricing.tiers.length;
       pricingContainerRef.current.scrollTo({
@@ -67,7 +63,7 @@ export default function Pricing() {
       case "wedding-posters": return "/ poster design";
       case "baby-cards": return "/ card design";
       case "photo-restoration": return "/ photo";
-      case "product-marketing": return "/ package";
+      case "business-marketing": return "/ package";
       default: return "/ package";
     }
   };
@@ -90,6 +86,8 @@ export default function Pricing() {
           <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2 max-w-md mx-auto">
             {activeGroup === "forever-club"
               ? "Year-round personal occasion posters & exclusive member discounts."
+              : activeGroup === "business-marketing"
+              ? "Custom Brand Posters & AI Videos for Local Businesses"
               : "No recurring fees, no surprise extras."}
           </p>
         </div>
@@ -178,6 +176,19 @@ export default function Pricing() {
           </div>
         </div>
 
+        {/* Gujarat Market Comparison Highlight Line (Business Marketing Only) */}
+        {activeGroup === "business-marketing" && (
+          <div className="mb-8 px-5 py-4 rounded-[24px] border border-[#F5A623]/25 bg-[#F5A623]/5 dark:bg-[#121215]/80 backdrop-blur-sm text-center max-w-3xl mx-auto">
+            <p className="text-xs sm:text-sm font-semibold text-ink dark:text-neutral-200 leading-relaxed">
+              Gujarat market rate for 8 posters per month:{" "}
+              <span className="font-extrabold text-amber-700 dark:text-[#F5A623]">₹1,200 to ₹18,000 per month</span>{" "}
+              (AI video extra) vs. ZWIXO starting at{" "}
+              <span className="font-extrabold text-amber-700 dark:text-[#F5A623]">~₹104 per poster</span>{" "}
+              with Free AI Videos.
+            </p>
+          </div>
+        )}
+
         {/* Pricing Cards Grid: Mobile Snap-scroll with peeking, Desktop 3-column Grid */}
         <div 
           ref={pricingContainerRef}
@@ -195,6 +206,33 @@ export default function Pricing() {
             />
           ))}
         </div>
+
+        {/* Business Marketing Digital Scope Info Bar */}
+        {activeGroup === "business-marketing" && (
+          <div className="mt-8 p-6 sm:p-7 rounded-[32px] border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/60 dark:bg-[#121215]/80 backdrop-blur-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5A623]/10 border border-[#F5A623]/25 text-amber-700 dark:text-[#F5A623] text-[10px] font-extrabold uppercase tracking-widest mb-1.5">
+                  <ShieldCheck className="w-3 h-3" /> 100% Digital Soft-Copy Service
+                </div>
+                <h4 className="text-sm sm:text-base font-bold text-ink dark:text-white">
+                  Custom theme matched to your business info &amp; logo for consistent branding
+                </h4>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {BUSINESS_MARKETING_NOTE}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <span className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200/70 dark:border-neutral-800 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300">
+                  4:5 &amp; 9:16 Formats
+                </span>
+                <span className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200/70 dark:border-neutral-800 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300">
+                  24 Hours Express Delivery
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Instant Family ROI Savings Proof Bar */}
         {activeGroup === "forever-club" && (
