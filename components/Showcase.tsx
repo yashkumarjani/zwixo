@@ -1,7 +1,7 @@
 // FILE: components/Showcase.tsx
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Sparkles } from "lucide-react";
 import CompareSlider from "./CompareSlider";
 import { SHOWCASE_ITEMS } from "../lib/constants";
@@ -9,8 +9,27 @@ import { YOUTUBE_MEMORY_VIDEO_ID } from "../lib/seo";
 
 export default function Showcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const videoContainerRef = useRef<HTMLDivElement>(null);
   const youtubeVideoId = YOUTUBE_MEMORY_VIDEO_ID;
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
+  useEffect(() => {
+    const el = videoContainerRef.current;
+    if (!el || shouldLoadVideo) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadVideo]);
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const target = e.currentTarget;
@@ -19,17 +38,6 @@ export default function Showcase() {
     const scrollRatio = target.scrollLeft / maxScroll;
     const index = Math.round(scrollRatio * (SHOWCASE_ITEMS.length - 1));
     setActiveIndex(index);
-  };
-
-  const handlePlayClick = () => {
-    setIsPlaying(true);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if ((e.key === "Enter" || e.key === " ") && !isPlaying) {
-      e.preventDefault();
-      setIsPlaying(true);
-    }
   };
 
   return (
@@ -133,58 +141,33 @@ export default function Showcase() {
               </div>
             </div>
 
-            {/* Right Column: Dynamic Video Showcase Player (Strict 9:16 Aspect Ratio Mobile Touch-Optimized) */}
-            <div className="lg:col-span-6 flex justify-center">
-              <div 
-                className="w-full max-w-[310px] sm:max-w-[340px] aspect-[9/16] rounded-[32px] bg-neutral-950 border border-neutral-800 overflow-hidden relative shadow-2xl group flex items-center justify-center z-20 transition-all duration-300 hover:border-[#F5A623]/50 hover:shadow-[#F5A623]/10 outline-none"
+            {/* Right Column: Native YouTube Shorts Embed (1-tap playback with sound; mounted near viewport to keep initial loader silky smooth) */}
+            <div className="lg:col-span-6 flex flex-col items-center gap-3">
+              <div
+                ref={videoContainerRef}
+                className="w-full max-w-[310px] sm:max-w-[340px] aspect-[9/16] rounded-[32px] bg-neutral-950 border border-neutral-800 overflow-hidden relative shadow-2xl flex items-center justify-center z-20 transition-all duration-300 hover:border-[#F5A623]/50 hover:shadow-[#F5A623]/10"
               >
-                {/* Embedded YouTube Iframe - Always mounted in DOM for fast mobile readiness */}
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}?playsinline=1&rel=0&modestbranding=1&enablejsapi=1${isPlaying ? "&autoplay=1" : ""}`}
-                  title="ZWIXO AI Memory Video Showcase"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="w-full h-full border-0 relative z-10"
-                />
-
-                {/* Initial Touch Overlay: Fades out on tap to allow direct touch controls */}
-                {!isPlaying && (
-                  <div 
-                    role="button"
-                    tabIndex={0}
-                    aria-label="Play ZWIXO AI Memory Video Showcase"
-                    onClick={handlePlayClick}
-                    onTouchEnd={handlePlayClick}
-                    onKeyDown={handleKeyDown}
-                    className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer group bg-neutral-950/40 hover:bg-neutral-950/20 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#F5A623] outline-none"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      src={`https://img.youtube.com/vi/${youtubeVideoId}/hqdefault.jpg`} 
-                      alt="ZWIXO AI Memory Video Showcase"
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-100 pointer-events-none"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/images/afterRestore.webp";
-                      }}
-                    />
-
-                    {/* 70% dark overlay for optimal contrast */}
-                    <div className="absolute inset-0 bg-black/70 group-hover:bg-black/50 transition-colors duration-300 pointer-events-none" />
-
-                    {/* Glowing Saffron Play Button */}
-                    <div className="relative z-30 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F5A623] text-ink flex items-center justify-center shadow-2xl shadow-[#F5A623]/50 ring-4 ring-[#F5A623]/20 group-hover:scale-110 group-active:scale-95 transition-all duration-300 pointer-events-none">
-                      <svg 
-                        className="w-8 h-8 sm:w-10 sm:h-10 fill-current translate-x-0.5 text-neutral-950" 
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                  </div>
+                {shouldLoadVideo ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${youtubeVideoId}?playsinline=1&rel=0`}
+                    title="ZWIXO AI Memory Video Showcase"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="w-full h-full border-0 relative z-10"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-neutral-900 animate-pulse" aria-hidden="true" />
                 )}
               </div>
+              <a
+                href={`https://www.youtube.com/shorts/${youtubeVideoId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold text-neutral-400 hover:text-[#F5A623] transition-colors inline-flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded px-2 py-1"
+              >
+                Having trouble playing? Open on YouTube ↗
+              </a>
             </div>
           </div>
         </div>

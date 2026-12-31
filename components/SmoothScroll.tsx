@@ -12,37 +12,46 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       return;
     }
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-    });
+    let lenis: Lenis | null = null;
+    let rafId = 0;
+    let started = false;
+    let fallbackTimer = 0;
 
-    // UPDATED: Sync ScrollTrigger/Framer Motion scroll states on Lenis scroll
-    const ScrollTrigger = {
-      update: () => {
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(new Event("scroll"));
-        }
-      }
-    };
-    lenis.on('scroll', ScrollTrigger.update);
+    const startLenis = () => {
+      if (started) return;
+      started = true;
+      window.clearTimeout(fallbackTimer);
 
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+      });
+
+      const raf = (time: number) => {
+        lenis?.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
       rafId = requestAnimationFrame(raf);
+    };
+
+    // Defer Lenis rAF loop until splash loader finishes so initial logo animation gets full CPU headroom
+    if ((window as unknown as { __zwixo_loader_done?: boolean }).__zwixo_loader_done) {
+      startLenis();
+    } else {
+      window.addEventListener("zwixo_loader_completed", startLenis, { once: true });
+      fallbackTimer = window.setTimeout(startLenis, 4000);
     }
-    rafId = requestAnimationFrame(raf);
 
     return () => {
+      window.removeEventListener("zwixo_loader_completed", startLenis);
+      window.clearTimeout(fallbackTimer);
       cancelAnimationFrame(rafId);
-      lenis.off('scroll', ScrollTrigger.update);
-      lenis.destroy();
+      lenis?.destroy();
     };
   }, []);
 

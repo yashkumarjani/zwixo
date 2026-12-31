@@ -1,187 +1,147 @@
 // FILE: components/Loader.tsx
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { m, useReducedMotion } from "framer-motion";
+
+const WORDMARK_LETTERS = [
+  { char: "Z", accent: false },
+  { char: "W", accent: false },
+  { char: "I", accent: false },
+  { char: "X", accent: true },
+  { char: "O", accent: false },
+];
 
 export default function Loader({ onComplete }: { onComplete: () => void }) {
   const shouldReduceMotion = useReducedMotion();
+  const [isReady, setIsReady] = useState(false);
+  const completedRef = useRef(false);
+  const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
-    // Prevent scrolling while loader is active
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  useEffect(() => {
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf1 = 0;
+    let raf2 = 0;
+    let startTimer = 0;
+    let doneTimer = 0;
+
+    const finish = () => {
+      if (!completedRef.current) {
+        completedRef.current = true;
+        onCompleteRef.current();
+      }
+    };
+
+    if (reduceMotion) {
+      raf1 = requestAnimationFrame(() => setIsReady(true));
+      doneTimer = window.setTimeout(finish, 650);
+    } else {
+      // Wait for initial mount/hydration frames to settle so Z badge pop-in runs smoothly with zero skipped frames
+      startTimer = window.setTimeout(() => {
+        raf1 = requestAnimationFrame(() => {
+          raf2 = requestAnimationFrame(() => {
+            setIsReady(true);
+            doneTimer = window.setTimeout(finish, 2650);
+          });
+        });
+      }, 150);
+    }
+
     return () => {
-      document.body.style.overflow = "";
+      window.clearTimeout(startTimer);
+      window.clearTimeout(doneTimer);
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     };
   }, []);
-
-  // Animation timeline configuration (3.5s animation sequence with a 1.0s static hold, total 4.5s screen time)
-  const logoVariants = {
-    initial: { scale: shouldReduceMotion ? 1 : 0.85, opacity: 0, x: shouldReduceMotion ? "var(--logo-x)" : 0 },
-    animate: {
-      scale: 1,
-      opacity: 1,
-      x: "var(--logo-x)",
-    },
-  };
-
-  const logoTransition = shouldReduceMotion
-    ? { duration: 0.7, ease: "easeOut" as const }
-    : {
-        scale: { duration: 0.8, ease: "easeOut" as const },
-        opacity: { duration: 0.8, ease: "easeOut" as const },
-        x: { duration: 1.0, delay: 1.2, ease: "easeInOut" as const },
-      };
-
-  const textContainerVariants = {
-    initial: { width: shouldReduceMotion ? "var(--text-width)" : 0, opacity: 0 },
-    animate: {
-      width: "var(--text-width)",
-      opacity: 1,
-    },
-  };
-
-  const textContainerTransition = shouldReduceMotion
-    ? { duration: 0.7, delay: 0.15, ease: "easeOut" as const }
-    : {
-        width: { duration: 1.0, delay: 1.2, ease: "easeInOut" as const },
-        opacity: { duration: 1.0, delay: 1.2, ease: "easeInOut" as const },
-      };
-
-  const textSpanVariants = {
-    initial: { x: shouldReduceMotion ? 0 : -15 },
-    animate: {
-      x: 0,
-    },
-  };
-
-  const textSpanTransition = shouldReduceMotion
-    ? { duration: 0 }
-    : {
-        duration: 1.0,
-        delay: 1.2,
-        ease: "easeOut" as const,
-      };
-
-  // Tagline starts after logo and wordmark are fully static at t = 2.2s
-  // Animation takes 2.3s total (1.3s transition + 1.0s static hold to reach 4.5s total screen time)
-  const taglineVariants = {
-    initial: { opacity: 0, y: shouldReduceMotion ? 0 : -18 },
-    animate: {
-      opacity: shouldReduceMotion ? 0.6 : [0, 0.6, 0.6],
-      y: shouldReduceMotion ? 0 : [-18, 0, 0],
-    },
-  };
-
-  const taglineTransition = shouldReduceMotion
-    ? {
-        times: [0, 0.41, 1],
-        duration: 1.7,
-        delay: 0.5,
-        ease: "easeOut" as const,
-      }
-    : {
-        times: [0, 0.565, 1],
-        duration: 2.3,
-        delay: 2.2,
-        ease: "easeOut" as const,
-      };
 
   return (
     <m.div
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -20 }}
-      transition={{ duration: 0.45, ease: "easeInOut" }}
+      exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -12 }}
+      transition={{ duration: shouldReduceMotion ? 0.2 : 0.45, ease: "easeInOut" }}
       data-lenis-prevent
       role="status"
       aria-busy="true"
       aria-label="Loading ZWIXO Memory Studio"
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[var(--background)] select-none pointer-events-auto"
+      className={`zwixo-loader fixed inset-0 z-[9999] flex items-center justify-center bg-[var(--background)] select-none pointer-events-auto overflow-hidden ${
+        isReady ? "zwixo-loader-active" : ""
+      }`}
     >
-      {/* Scoped CSS variables for responsive offsets to prevent SSR/Hydration mismatches */}
-      <style>{`
-        :root {
-          --logo-x: -96px;
-          --text-width: 250px;
-          --text-left: calc(50% - 46px);
-        }
-        @media (max-width: 767px) {
-          :root {
-            --logo-x: -64px;
-            --text-width: 160px;
-            --text-left: calc(50% - 24px);
-          }
-        }
-      `}</style>
-
-      {/* Premium background radial glow matching logo_preview.svg */}
-      <div 
-        className="absolute w-[320px] h-[320px] md:w-[480px] md:h-[480px] rounded-full bg-[#F5A623] opacity-[0.06] dark:opacity-[0.09] blur-[80px] md:blur-[100px] pointer-events-none" 
-        style={{ opacity: shouldReduceMotion ? 0 : undefined }}
+      {/* Lightweight radial-gradient ambient glow */}
+      <div
+        aria-hidden="true"
+        className="absolute w-[360px] h-[360px] md:w-[560px] md:h-[560px] rounded-full pointer-events-none"
+        style={{ background: "var(--zwixo-glow)" }}
       />
 
       <div className="relative flex flex-col items-center justify-center z-10">
-        {/* Logo + ZWIXO Row */}
-        <div className="relative flex items-center justify-center h-[76px] w-[320px] md:w-[480px] z-20">
-          <m.div
-            variants={logoVariants}
-            initial="initial"
-            animate="animate"
-            transition={logoTransition}
-            className="z-30 flex items-center justify-center w-[60px] h-[60px] md:w-[76px] md:h-[76px] drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
-            style={{ willChange: "transform, opacity" }}
-          >
-            {/* Inline SVG Z Icon matching the brand system */}
+        {/* Centered flex row: transparent outside the rounded Z badge, zero hard-chop mask */}
+        <div className="zwixo-loader-row z-20">
+          <div className="zwixo-loader-badge shrink-0 w-[60px] h-[60px] md:w-[76px] md:h-[76px] bg-transparent">
             <svg
               viewBox="0 0 76 76"
-              className="w-full h-full"
+              className="w-full h-full block"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
-              <rect width="76" height="76" rx="18" fill="#1C1C1E" />
+              <rect
+                x="1"
+                y="1"
+                width="74"
+                height="74"
+                rx="17"
+                className="fill-[#1C1C1E] dark:fill-[#09090B] stroke-transparent dark:stroke-[#F5A623]/45"
+                strokeWidth="2"
+              />
               <rect x="14" y="16" width="48" height="10" rx="5" fill="#F5A623" />
               <polygon points="52,26 62,26 24,50 14,50" fill="#F5A623" />
               <rect x="14" y="50" width="48" height="10" rx="5" fill="#F5A623" />
-              <rect x="50" y="54" width="12" height="8" rx="2" fill="#1C1C1E" />
-              <polygon points="50,56 68,58 50,60" fill="#1C1C1E" />
+              <rect x="50" y="54" width="12" height="8" rx="2" className="fill-[#1C1C1E] dark:fill-[#09090B]" />
+              <polygon points="50,56 68,58 50,60" className="fill-[#1C1C1E] dark:fill-[#09090B]" />
             </svg>
-          </m.div>
+          </div>
 
-          <m.div
-            variants={textContainerVariants}
-            initial="initial"
-            animate="animate"
-            transition={textContainerTransition}
-            className="absolute overflow-hidden whitespace-nowrap z-20 flex items-center"
-            style={{ height: "100%", opacity: 0, left: "var(--text-left)", willChange: "width, opacity" }}
+          <span
+            aria-label="ZWIXO"
+            className="font-sans font-black text-4xl md:text-5xl -tracking-[0.04em] text-[var(--foreground)] whitespace-nowrap leading-none py-1 flex items-center"
+            style={{
+              fontFamily: "var(--font-sans)",
+              textShadow: "0 0 18px rgba(245, 166, 35, 0.18)",
+            }}
           >
-            <m.span
-              variants={textSpanVariants}
-              initial="initial"
-              animate="animate"
-              transition={textSpanTransition}
-              className="font-sans font-black text-4xl md:text-5xl -tracking-[0.04em] text-[var(--foreground)] drop-shadow-[0_0_12px_rgba(245,166,35,0.25)] block whitespace-nowrap"
-              style={{ fontFamily: "var(--font-sans)", willChange: "transform" }}
-            >
-              ZWI<span className="text-[#F5A623]">X</span>O
-            </m.span>
-          </m.div>
+            {WORDMARK_LETTERS.map((letter, idx) => (
+              <span
+                key={letter.char}
+                className={`zwixo-loader-letter ${letter.accent ? "text-[#F5A623]" : ""}`}
+                style={{ animationDelay: `${0.96 + idx * 0.07}s` }}
+              >
+                {letter.char}
+              </span>
+            ))}
+          </span>
         </div>
 
-        {/* Tagline container with overflow-hidden to clip it while behind the logo row */}
-        <div className="overflow-hidden mt-2 z-10 py-1">
-          <m.div
-            variants={taglineVariants}
-            initial="initial"
-            animate="animate"
-            transition={taglineTransition}
-            onAnimationComplete={onComplete}
-            className="text-center text-xs md:text-sm tracking-[0.2em] font-light text-[var(--foreground)] uppercase"
-            style={{ fontFamily: "var(--font-sans)", opacity: 0, willChange: "transform, opacity" }}
+        {/* Tagline */}
+        <div className="overflow-hidden mt-3 z-10 py-1">
+          <div
+            className="zwixo-loader-tagline text-center text-xs md:text-sm tracking-[0.2em] font-light text-[var(--foreground)] uppercase"
+            style={{ fontFamily: "var(--font-sans)" }}
           >
             snap it · glow it · deliver it
-          </m.div>
+          </div>
         </div>
       </div>
     </m.div>

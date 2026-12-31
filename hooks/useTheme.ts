@@ -5,16 +5,15 @@ export function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const activeTheme = (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) ? "dark" : "light";
-    
+    const savedTheme = localStorage.getItem("theme");
+    const activeTheme = savedTheme === "dark" ? "dark" : "light";
+
     if (activeTheme === "dark") {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
-    
+
     requestAnimationFrame(() => {
       setTheme(activeTheme);
     });

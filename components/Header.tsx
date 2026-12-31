@@ -121,12 +121,12 @@ export default function Header() {
             aria-label="ZWIXO Homepage"
           >
             <svg viewBox="0 0 76 76" className="w-9 h-9 shrink-0 transition-transform duration-300 hover:rotate-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect width="76" height="76" rx="18" className="fill-neutral-950 dark:fill-[#1C1C1E]"/>
+              <rect x="1" y="1" width="74" height="74" rx="17" className="fill-neutral-950 dark:fill-[#09090B] stroke-transparent dark:stroke-[#F5A623]/45" strokeWidth="2"/>
               <rect x="14" y="16" width="48" height="10" rx="5" fill="#F5A623"/>
               <polygon points="52,26 62,26 24,50 14,50" fill="#F5A623"/>
               <rect x="14" y="50" width="48" height="10" rx="5" fill="#F5A623"/>
-              <rect x="50" y="54" width="12" height="8" rx="2" className="fill-neutral-950 dark:fill-[#1C1C1E]"/>
-              <polygon points="50,56 68,58 50,60" className="fill-neutral-950 dark:fill-[#1C1C1E]"/>
+              <rect x="50" y="54" width="12" height="8" rx="2" className="fill-neutral-950 dark:fill-[#09090B]"/>
+              <polygon points="50,56 68,58 50,60" className="fill-neutral-950 dark:fill-[#09090B]"/>
             </svg>
             <div className="flex flex-col">
               <span className="text-2xl font-black text-ink dark:text-white font-sans leading-none -tracking-[0.04em]">

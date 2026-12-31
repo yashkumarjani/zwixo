@@ -102,6 +102,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en-IN" className={`${plusJakarta.variable} scroll-smooth`} suppressHydrationWarning>
       <head>
+        {/* Default to Light theme; only apply Dark theme when user manually toggled it */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})();`,
+          }}
+        />
         {/* Google Analytics (gtag.js) */}
         {GA_ID && (
           <>
